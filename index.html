@@ -275,12 +275,17 @@
                 <div class="login-actions">
                     <button type="submit" class="btn btn-primary" style="flex:1;">Войти</button>
                     <button type="button" class="btn btn-secondary" id="loginCancelBtn">Отмена</button>
+                </div>
+            </form>
+            <p style="margin-top:12px; font-size:13px; color:#4A5F7A; text-align:center;">Пароль: admin123</p>
+        </div>
     </div>
 
     <script>
         (function() {
             // ========== УПРАВЛЕНИЕ ДАННЫМИ В localStorage ==========
             const STORAGE_KEY = 'vcpp_party_data';
+            const AUTH_KEY = 'vcpp_auth';
             let data = loadData();
 
             function loadData() {
@@ -288,7 +293,6 @@
                     const raw = localStorage.getItem(STORAGE_KEY);
                     if (raw) {
                         const parsed = JSON.parse(raw);
-                        // убедимся, что все поля есть
                         if (!parsed.members) parsed.members = [];
                         if (!parsed.applications) parsed.applications = [];
                         return parsed;
@@ -305,14 +309,12 @@
 
             function getDefaultData() {
                 const initialMembers = [
-                    // РУКОВОДСТВО
-                    { id: 'm1', name: 'Поднебесный Илья Александрович', position: 'Председатель партии', category: 'Руководство', subtext: '', photoURL: '' },
-                    { id: 'm2', name: 'Калашников Максим Александрович', position: 'Первый заместитель Председателя, Кандидат в Губернаторах', category: 'Руководство', subtext: 'Действующий Губернатор Рублевского федерального округа', photoURL: '' },
-                    { id: 'm3', name: 'Чармезов Александр Максимович', position: 'Руководитель Высшего Совета', category: 'Руководство', subtext: 'Председатель Совета Федерации', photoURL: '' },
-                    { id: 'm4', name: 'Брагин Юрий Иванович', position: 'Заместитель Председателя', category: 'Руководство', subtext: 'Председатель центральной контрольно-ревизионной комиссии', photoURL: '' },
+                    { id: 'm1', name: 'Сухомлин Александр Дмитриевич', position: 'Председатель партии', category: 'Руководство', subtext: '', photoURL: '' },
+                    { id: 'm2', name: 'Римская Мария Александровна', position: 'Первый заместитель Председателя, Кандидат в Губернаторах', category: 'Руководство', subtext: 'Действующий Губернатор Рублевского федерального округа', photoURL: '' },
+                    { id: 'm3', name: 'Пушмын Леонид Ильич', position: 'Руководитель Высшего Совета', category: 'Руководство', subtext: 'Председатель Совета Федерации', photoURL: '' },
+                    { id: 'm4', name: 'Римский Дмитрий Андреевич', position: 'Заместитель Председателя', category: 'Руководство', subtext: 'Председатель центральной контрольно-ревизионной комиссии', photoURL: '' },
                     { id: 'm5', name: 'Тиводар Евгений Александрович', position: 'Руководитель Центрального аппарата', category: 'Руководство', subtext: '', photoURL: '' },
                     { id: 'm6', name: 'Райтман Тимур Александрович', position: 'Председатель Законодательного Собрания', category: 'Руководство', subtext: 'Председатель Законодательного Собрания Рублевского федерального округа VIII созыва', photoURL: '' },
-                    // ДЕПУТАТЫ
                     { id: 'm7', name: 'Блейз Игорь', position: 'Депутат', category: 'Депутаты', subtext: '', photoURL: '' },
                     { id: 'm8', name: 'Барогоз Боско', position: 'Депутат', category: 'Депутаты', subtext: '', photoURL: '' },
                     { id: 'm9', name: 'Сатанович Виктор', position: 'Депутат', category: 'Депутаты', subtext: '', photoURL: '' },
@@ -320,7 +322,6 @@
                     { id: 'm11', name: 'Хартвелл Алекс', position: 'Депутат', category: 'Депутаты', subtext: '', photoURL: '' },
                     { id: 'm12', name: 'Чернов Дмитрий', position: 'Депутат', category: 'Депутаты', subtext: '', photoURL: '' },
                     { id: 'm13', name: 'Чернова Алиса', position: 'Депутат', category: 'Депутаты', subtext: '', photoURL: '' },
-                    // ЧЛЕНЫ ПАРТИИ
                     { id: 'm14', name: 'Абрамова Соня', position: 'Член партии', category: 'Члены партии', subtext: '', photoURL: '' },
                     { id: 'm15', name: 'Бевер Роман Андреевич', position: 'Член партии', category: 'Члены партии', subtext: '', photoURL: '' },
                     { id: 'm16', name: 'Ветрова Лика Андреевна', position: 'Член партии', category: 'Члены партии', subtext: '', photoURL: '' },
@@ -329,14 +330,10 @@
                     { id: 'm19', name: 'Валеев Данила', position: 'Член партии', category: 'Члены партии', subtext: '', photoURL: '' },
                     { id: 'm20', name: 'Вуртасов Михаил', position: 'Член партии', category: 'Члены партии', subtext: '', photoURL: '' },
                     { id: 'm21', name: 'Ежов Давид', position: 'Член партии', category: 'Члены партии', subtext: '', photoURL: '' },
-                    // ОБЩИЙ СОСТАВ
                     { id: 'm22', name: 'Баринов Святогор Филиппович', position: 'Член партии', category: 'Общий состав', subtext: 'До', photoURL: '' },
                     { id: 'm23', name: 'Баринов Филипп Родионович', position: 'Член партии', category: 'Общий состав', subtext: 'До', photoURL: '' },
                 ];
-                return {
-                    members: initialMembers,
-                    applications: []
-                };
+                return { members: initialMembers, applications: [] };
             }
 
             // ========== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ДЛЯ РАБОТЫ С ЧЛЕНАМИ ==========
@@ -429,7 +426,6 @@
                 }
                 membersList.innerHTML = html;
 
-                // Обработчики для админ-кнопок
                 if (isAdmin) {
                     document.querySelectorAll('.edit-btn').forEach(btn => {
                         btn.addEventListener('click', () => {
@@ -529,7 +525,6 @@
                 memberPhotoInput.value = '';
             }
 
-            // Обработка формы
             memberForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const name = document.getElementById('memberName').value.trim();
@@ -548,7 +543,6 @@
                 if (file) {
                     photoURL = await fileToBase64(file);
                 } else if (id) {
-                    // сохраняем существующее фото
                     const existing = getMembers().find(m => m.id === id);
                     if (existing) photoURL = existing.photoURL || '';
                 }
@@ -563,7 +557,6 @@
 
             formCancelBtn.addEventListener('click', resetForm);
 
-            // Конвертация фото в base64
             function fileToBase64(file) {
                 return new Promise((resolve, reject) => {
                     const reader = new FileReader();
@@ -573,7 +566,7 @@
                 });
             }
 
-            // ========== АУТЕНТИФИКАЦИЯ ==========
+            // ========== АУТЕНТИФИКАЦИЯ С СОХРАНЕНИЕМ СЕССИИ ==========
             let isAdmin = false;
             let currentUser = null;
             const authSection = document.getElementById('authSection');
@@ -582,6 +575,33 @@
             const loginCancelBtn = document.getElementById('loginCancelBtn');
             const loginIcon = document.getElementById('loginIcon');
             const applicationsTab = document.getElementById('applicationsTab');
+
+            function saveAuthState() {
+                if (currentUser && isAdmin) {
+                    localStorage.setItem(AUTH_KEY, JSON.stringify({ username: currentUser, isAdmin: true }));
+                } else {
+                    localStorage.removeItem(AUTH_KEY);
+                }
+            }
+
+            function loadAuthState() {
+                try {
+                    const raw = localStorage.getItem(AUTH_KEY);
+                    if (raw) {
+                        const state = JSON.parse(raw);
+                        if (state && state.isAdmin && state.username) {
+                            currentUser = state.username;
+                            isAdmin = true;
+                            return true;
+                        }
+                    }
+                } catch (e) {}
+                return false;
+            }
+
+            function clearAuthState() {
+                localStorage.removeItem(AUTH_KEY);
+            }
 
             function renderAuthSection() {
                 if (currentUser) {
@@ -615,8 +635,9 @@
                 if (email === 'admin' && password === 'admin123') {
                     isAdmin = true;
                     currentUser = 'admin';
+                    saveAuthState();
                     renderAuthSection();
-                    renderMembers(); // перерисовать с админ-кнопками
+                    renderMembers();
                     renderApplications();
                     return true;
                 }
@@ -626,6 +647,7 @@
             function logout() {
                 isAdmin = false;
                 currentUser = null;
+                clearAuthState();
                 renderAuthSection();
                 renderMembers();
                 renderApplications();
@@ -701,12 +723,18 @@
             });
 
             // ========== ЗАПУСК ==========
+            // Восстанавливаем сессию, если есть
+            const restored = loadAuthState();
+            if (restored) {
+                // уже установлены currentUser и isAdmin
+            }
             renderAuthSection();
             renderMembers();
             renderApplications();
             console.log('✅ ВЦПП «Новая Россия» (локальная версия) загружена!');
             console.log('👑 Администратор: admin / admin123');
             console.log('💾 Данные хранятся в localStorage браузера.');
+            console.log('🔐 Сессия сохраняется при обновлении страницы.');
         })();
     </script>
 </body>
