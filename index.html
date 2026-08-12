@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ВЦПП «Новая Россия»</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #D9DEE5; color: #0E2A47; min-height: 100vh; }
+        .top-bar { background: #0E2A47; color: #FFFFFF; padding: 10px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; border-bottom: 3px solid #D72638; }
+        .party-brand { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+        .party-name { font-size: 28px; font-weight: 900; letter-spacing: 1px; color: #FFFFFF; cursor: pointer; }
+        .party-slogan { font-size: 14px; font-weight: 600; letter-spacing: 0.5px; color: #D9DEE5; border-left: 2px solid #D72638; padding-left: 16px; }
+        .nav-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; font-size: 14px; font-weight: 500; }
+        .nav-links a { color: #FFFFFF; text-decoration: none; transition: color 0.2s, border-bottom 0.2s; padding: 4px 0; border-bottom: 2px solid transparent; cursor: pointer; }
+        .nav-links a:hover { color: #D72638; border-bottom-color: #D72638; }
+        .nav-links a.active { color: #D72638; border-bottom-color: #D72638; }
+        .nav-links .search-icon, .nav-links .login-icon { font-size: 16px; cursor: pointer; opacity: 0.8; color: #FFFFFF; transition: color 0.2s; }
+        .nav-links .search-icon:hover, .nav-links .login-icon:hover { color: #D72638; }
+        .auth-section { display: flex; align-items: center; gap: 12px; }
+        .auth-section .user-email { font-size: 13px; color: #D9DEE5; background: rgba(255,255,255,0.1); padding: 4px 12px; border-radius: 20px; }
+        .auth-btn { background: transparent; border: 1px solid #D72638; color: #FFFFFF; padding: 6px 16px; border-radius: 30px; cursor: pointer; font-weight: 600; font-size: 13px; transition: 0.2s; }
+        .auth-btn:hover { background: #D72638; color: #FFFFFF; }
+        .disclaimer { background: #0E2A47; color: #D9DEE5; text-align: center; padding: 8px 20px; font-size: 13px; letter-spacing: 0.3px; border-bottom: 1px solid #D72638; }
+        .disclaimer span { color: #D72638; font-weight: 600; }
+        .main-content { max-width: 1200px; margin: 0 auto; padding: 40px 40px 60px; }
+        .tab-pane { display: none; animation: fadeIn 0.3s ease; }
+        .tab-pane.active { display: block; }
+        @keyframes fadeIn { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: translateY(0); } }
+        .hero { text-align: center; padding: 20px 0 10px; }
+        .hero-badge { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #D72638; text-transform: uppercase; background: rgba(215,38,56,0.10); padding: 6px 20px; border-radius: 30px; border: 1px solid rgba(215,38,56,0.25); display: inline-block; margin-bottom: 24px; }
+        .hero h1 { font-size: 48px; font-weight: 900; line-height: 1.15; color: #0E2A47; max-width: 820px; margin: 0 auto 16px; }
+        .hero h1 .highlight { color: #D72638; position: relative; }
+        .hero h1 .highlight::after { content: ''; position: absolute; left: 0; bottom: 4px; width: 100%; height: 10px; background: rgba(215,38,56,0.20); border-radius: 4px; z-index: -1; }
+        .hero-desc { font-size: 18px; line-height: 1.6; color: #1E3A5F; max-width: 680px; margin: 0 auto 32px; }
+        .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+        .btn { padding: 14px 40px; font-size: 16px; font-weight: 700; border-radius: 60px; text-decoration: none; transition: all 0.25s; display: inline-block; border: none; cursor: pointer; }
+        .btn-primary { background: #D72638; color: #FFFFFF; box-shadow: 0 6px 20px rgba(215,38,56,0.35); }
+        .btn-primary:hover { background: #B71C2E; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(215,38,56,0.45); }
+        .btn-secondary { background: transparent; color: #0E2A47; border: 2px solid #0E2A47; }
+        .btn-secondary:hover { background: #0E2A47; color: #FFFFFF; transform: translateY(-2px); }
+        .stats-row { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 10px; }
+        .stat-card { background: #FFFFFF; border-radius: 20px; padding: 24px 38px; box-shadow: 0 8px 30px rgba(14,42,71,0.08); border: 1px solid rgba(14,42,71,0.05); min-width: 200px; text-align: center; }
+        .stat-number { font-size: 38px; font-weight: 900; color: #D72638; letter-spacing: -0.5px; }
+        .stat-number .plus { font-size: 28px; }
+        .stat-label { font-size: 15px; font-weight: 600; color: #0E2A47; margin-top: 4px; letter-spacing: 0.3px; }
+        .stat-sub { font-size: 13px; color: #4A5F7A; margin-top: 6px; }
+        .members-section { background: #FFFFFF; border-radius: 24px; padding: 30px 40px; box-shadow: 0 8px 30px rgba(14,42,71,0.06); border: 1px solid rgba(14,42,71,0.04); }
+        .members-section h2 { font-size: 32px; font-weight: 800; color: #0E2A47; margin-bottom: 24px; border-left: 6px solid #D72638; padding-left: 18px; }
+        .member-category { margin-bottom: 40px; }
+        .member-category h3 { font-size: 24px; font-weight: 700; color: #0E2A47; margin-bottom: 16px; border-bottom: 2px solid #D9DEE5; padding-bottom: 8px; }
+        .member-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .member-card { background: #F8F9FC; border-radius: 16px; padding: 18px 20px; border: 1px solid #E9EDF2; transition: 0.2s; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .member-card:hover { box-shadow: 0 4px 16px rgba(14,42,71,0.08); border-color: #D72638; }
+        .member-card .avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; background: #D9DEE5; border: 2px solid #D72638; margin-bottom: 10px; flex-shrink: 0; }
+        .member-card .name { font-size: 18px; font-weight: 700; color: #0E2A47; margin-bottom: 4px; word-wrap: break-word; max-width: 100%; }
+        .member-card .position { font-size: 14px; font-weight: 600; color: #D72638; margin-top: 2px; word-wrap: break-word; max-width: 100%; line-height: 1.4; }
+        .member-card .subtext { font-size: 13px; color: #4A5F7A; margin-top: 4px; font-style: italic; word-wrap: break-word; max-width: 100%; line-height: 1.4; }
+        .member-card .admin-actions { margin-top: 12px; display: flex; gap: 8px; justify-content: center; flex-shrink: 0; }
+        .member-card .admin-actions button { background: transparent; border: none; cursor: pointer; font-size: 16px; padding: 4px 8px; border-radius: 6px; transition: 0.2s; }
+        .member-card .admin-actions .edit-btn:hover { background: #E9EDF2; }
+        .member-card .admin-actions .delete-btn:hover { background: #FDE2E2; color: #D72638; }
+        .admin-panel { margin-top: 40px; border-top: 2px dashed #D9DEE5; padding-top: 30px; }
+        .admin-panel h3 { font-size: 22px; font-weight: 700; color: #0E2A47; margin-bottom: 16px; }
+        .admin-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: #F0F3F8; padding: 24px; border-radius: 16px; }
+        .admin-form .full-width { grid-column: 1 / -1; }
+        .admin-form label { font-weight: 600; font-size: 14px; color: #0E2A47; display: block; margin-bottom: 4px; }
+        .admin-form input, .admin-form select, .admin-form textarea { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid #D9DEE5; font-size: 14px; font-family: inherit; transition: 0.2s; }
+        .admin-form input:focus, .admin-form select:focus, .admin-form textarea:focus { outline: none; border-color: #D72638; box-shadow: 0 0 0 3px rgba(215,38,56,0.15); }
+        .admin-form .btn-submit { background: #D72638; color: #FFFFFF; border: none; padding: 12px 24px; border-radius: 60px; font-weight: 700; font-size: 16px; cursor: pointer; transition: 0.2s; justify-self: start; }
+        .admin-form .btn-submit:hover { background: #B71C2E; transform: translateY(-2px); }
+        .admin-form .cancel-btn { background: transparent; border: 1px solid #0E2A47; color: #0E2A47; padding: 12px 24px; border-radius: 60px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .admin-form .cancel-btn:hover { background: #0E2A47; color: #FFFFFF; }
+        .admin-actions-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+        .application-item { background: #F8F9FC; border-radius: 12px; padding: 14px 20px; margin-bottom: 12px; border-left: 4px solid #D72638; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .application-item .info { flex: 1; min-width: 200px; }
+        .application-item .info .nick { font-weight: 700; font-size: 16px; }
+        .application-item .info .msg { color: #4A5F7A; font-size: 14px; }
+        .application-item .status-badge { padding: 2px 14px; border-radius: 30px; font-size: 12px; font-weight: 600; margin-right: 12px; }
+        .status-pending { background: #ffc107; color: #333; }
+        .status-approved { background: #28a745; color: #fff; }
+        .status-rejected { background: #dc3545; color: #fff; }
+        .app-actions { display: flex; gap: 6px; }
+        .app-actions button { border: none; padding: 4px 14px; border-radius: 30px; font-weight: 600; font-size: 12px; cursor: pointer; transition: 0.2s; }
+        .app-actions .approve-btn { background: #28a745; color: #fff; }
+        .app-actions .approve-btn:hover { background: #218838; }
+        .app-actions .reject-btn { background: #dc3545; color: #fff; }
+        .app-actions .reject-btn:hover { background: #c82333; }
+        .login-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 999; }
+        .login-modal.active { display: flex; }
+        .login-modal .modal-content { background: #FFFFFF; padding: 40px; border-radius: 24px; width: 100%; max-width: 420px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        .login-modal .modal-content h2 { font-size: 24px; margin-bottom: 20px; color: #0E2A47; }
+        .login-modal .modal-content .form-group { margin-bottom: 16px; }
+        .login-modal .modal-content .form-group label { display: block; font-weight: 600; margin-bottom: 4px; }
+        .login-modal .modal-content .form-group input { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid #D9DEE5; font-size: 14px; }
+        .login-modal .modal-content .form-group input:focus { outline: none; border-color: #D72638; }
+        .login-modal .modal-content .login-actions { display: flex; gap: 12px; margin-top: 20px; }
+        .login-modal .modal-content .login-actions .btn-primary { flex: 1; }
+        .login-modal .modal-content .login-actions .btn-secondary { flex: 1; }
+        @media (max-width: 820px) { .top-bar { padding: 14px 24px; flex-direction: column; align-items: stretch; gap: 10px; } .party-brand { justify-content: center; } .party-slogan { border-left: none; padding-left: 0; text-align: center; } .nav-links { justify-content: center; gap: 14px; font-size: 13px; } .hero h1 { font-size: 32px; } .main-content { padding: 20px; } .members-section { padding: 20px; } .admin-form { grid-template-columns: 1fr; } .application-item { flex-direction: column; align-items: stretch; } .app-actions { margin-top: 8px; } }
+        @media (max-width: 480px) { .party-name { font-size: 22px; } .nav-links { gap: 10px; font-size: 12px; flex-wrap: wrap; } .hero h1 { font-size: 26px; } .hero-desc { font-size: 15px; } .btn { padding: 12px 28px; font-size: 14px; } .member-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <div class="party-brand">
+            <span class="party-name">ВЦПП «Новая Россия»</span>
+            <span class="party-slogan">БУДЕТ КОНТРОЛЬ — БУДЕТ ПОРЯДОК</span>
+        </div>
+        <nav class="nav-links" id="mainNav">
+            <a class="active" data-tab="tab-home">Главная</a>
+            <a data-tab="tab-members">Состав</a>
+            <a data-tab="tab-about">О партии</a>
+            <a data-tab="tab-press">Пресс-служба</a>
+            <a data-tab="tab-join">Вступить</a>
+            <a data-tab="tab-applications" id="applicationsTab" style="display:none;">Заявки</a>
+            <span class="search-icon" id="searchIcon">🔍</span>
+            <span class="login-icon" id="loginIcon">🔑</span>
+        </nav>
+        <div class="auth-section" id="authSection">
+            <!-- будет заполнено JS -->
+        </div>
+    </header>
+
+    <!-- DISCLAIMER -->
+    <div class="disclaimer">
+        Данный сайт не является реальным политическим ресурсом и создан исключительно для игрового сервера <span>Рублевка RMRP</span>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <!-- ГЛАВНАЯ -->
+        <div id="tab-home" class="tab-pane active">
+            <div class="hero">
+                <div class="hero-badge">Официальный сайт игровой партии RMRP</div>
+                <h1>Построим будущее вместе с <br /><span class="highlight">ВЦПП «Новая Россия»</span></h1>
+                <p class="hero-desc">Наша программа, история и цели для создания лучшего завтра. Присоединяйтесь к движению на сервере Рублевка RMRP.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" id="joinBtn">Присоединиться</button>
+                    <button class="btn btn-secondary" id="programBtn">Наша программа</button>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-number"><span class="plus">+</span>15<span style="font-size:24px;">%</span></div>
+                        <div class="stat-label">Рост поддержки</div>
+                        <div class="stat-sub">Мы активно растем и привлекаем новых сторонников на сервере.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- СОСТАВ -->
+        <div id="tab-members" class="tab-pane">
+            <div class="members-section">
+                <h2>Состав партии</h2>
+                <div id="membersList"></div>
+                <div id="adminPanel" class="admin-panel" style="display:none;">
+                    <h3>Администрирование состава</h3>
+                    <form id="memberForm" class="admin-form">
+                        <input type="hidden" id="editDocId" value="" />
+                        <div class="form-group">
+                            <label for="memberName">Имя *</label>
+                            <input type="text" id="memberName" placeholder="Полное имя" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="memberPosition">Должность *</label>
+                            <input type="text" id="memberPosition" placeholder="Должность" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="memberCategory">Категория *</label>
+                            <select id="memberCategory" required>
+                                <option value="Руководство">Руководство</option>
+                                <option value="Депутаты">Депутаты</option>
+                                <option value="Члены партии">Члены партии</option>
+                                <option value="Общий состав">Общий состав</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="memberSubtext">Дополнительный текст</label>
+                            <input type="text" id="memberSubtext" placeholder="Например: «До» или дополнительная информация" />
+                        </div>
+                        <div class="form-group">
+                            <label for="memberPhoto">Фото (jpg/png)</label>
+                            <input type="file" id="memberPhoto" accept="image/*" />
+                            <div id="currentPhotoPreview" style="margin-top:6px; display:none;">
+                                <img id="currentPhotoImg" src="#" alt="Текущее фото" style="max-width:80px; max-height:80px; border-radius:50%; border:1px solid #D9DEE5;" />
+                                <span style="font-size:12px; color:#4A5F7A; display:block;">Текущее фото</span>
+                            </div>
+                        </div>
+                        <div class="full-width admin-actions-row">
+                            <button type="submit" class="btn-submit" id="formSubmitBtn">Добавить члена</button>
+                            <button type="button" class="cancel-btn" id="formCancelBtn">Отмена</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- О ПАРТИИ -->
+        <div id="tab-about" class="tab-pane">
+            <div class="page-content" style="background:#FFFFFF; border-radius:24px; padding:40px 48px; max-width:820px; margin:0 auto;">
+                <h2 style="font-size:32px; font-weight:800; color:#0E2A47; margin-bottom:16px; border-left:6px solid #D72638; padding-left:18px;">О партии</h2>
+                <p><strong>ВЦПП «Новая Россия»</strong> — игровая политическая сила на сервере Рублевка RMRP. Мы объединяем игроков, которые стремятся к порядку, развитию и справедливости.</p>
+                <p><strong>Наша программа:</strong></p>
+                <ul style="list-style:none; padding:0;">
+                    <li style="padding:10px 0 10px 28px; background:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 16 16%22><circle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23D72638%22/></svg>') left center no-repeat; background-size:14px; border-bottom:1px solid #EDF0F5; font-weight:500;">Развитие инфраструктуры сервера</li>
+                    <li style="padding:10px 0 10px 28px; background:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 16 16%22><circle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23D72638%22/></svg>') left center no-repeat; background-size:14px; border-bottom:1px solid #EDF0F5; font-weight:500;">Поддержка новых игроков</li>
+                    <li style="padding:10px 0 10px 28px; background:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 16 16%22><circle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23D72638%22/></svg>') left center no-repeat; background-size:14px; border-bottom:1px solid #EDF0F5; font-weight:500;">Честная и прозрачная политика</li>
+                    <li style="padding:10px 0 10px 28px; background:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 16 16%22><circle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23D72638%22/></svg>') left center no-repeat; background-size:14px; border-bottom:1px solid #EDF0F5; font-weight:500;">Регулярные внутриигровые мероприятия</li>
+                </ul>
+                <p style="margin-top:16px;">Мы верим, что совместными усилиями сделаем игровой мир лучше!</p>
+            </div>
+        </div>
+
+        <!-- ПРЕСС-СЛУЖБА -->
+        <div id="tab-press" class="tab-pane">
+            <div class="page-content" style="background:#FFFFFF; border-radius:24px; padding:40px 48px; max-width:820px; margin:0 auto;">
+                <h2 style="font-size:32px; font-weight:800; color:#0E2A47; margin-bottom:16px; border-left:6px solid #D72638; padding-left:18px;">Пресс-служба</h2>
+                <p><strong>Последние новости:</strong></p>
+                <ul style="list-style:none; padding:0;">
+                    <li style="padding:10px 0 10px 28px; background:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 16 16%22><circle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23D72638%22/></svg>') left center no-repeat; background-size:14px; border-bottom:1px solid #EDF0F5; font-weight:500;"><strong>12.08.2026</strong> — Запущена новая программа поддержки новичков</li>
+                    <li style="padding:10px 0 10px 28px; background:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 16 16%22><circle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23D72638%22/></svg>') left center no-repeat; background-size:14px; border-bottom:1px solid #EDF0F5; font-weight:500;"><strong>10.08.2026</strong> — ВЦПП «Новая Россия» провела масштабный митинг на центральной площади</li>
+                    <li style="padding:10px 0 10px 28px; background:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 16 16%22><circle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23D72638%22/></svg>') left center no-repeat; background-size:14px; border-bottom:1px solid #EDF0F5; font-weight:500;"><strong>08.08.2026</strong> — Рост поддержки партии достиг 15%</li>
+                    <li style="padding:10px 0 10px 28px; background:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 16 16%22><circle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23D72638%22/></svg>') left center no-repeat; background-size:14px; border-bottom:1px solid #EDF0F5; font-weight:500;"><strong>05.08.2026</strong> — Открыт набор в молодёжное крыло</li>
+                </ul>
+                <p style="margin-top:16px;">По всем вопросам обращайтесь к пресс-секретарю в игре.</p>
+            </div>
+        </div>
+
+        <!-- ВСТУПИТЬ -->
+        <div id="tab-join" class="tab-pane">
+            <div class="page-content" style="background:#FFFFFF; border-radius:24px; padding:40px 48px; max-width:820px; margin:0 auto;">
+                <h2 style="font-size:32px; font-weight:800; color:#0E2A47; margin-bottom:16px; border-left:6px solid #D72638; padding-left:18px;">Вступить в партию</h2>
+                <p>Заполните форму, и наш кадровый отдел свяжется с вами в ближайшее время.</p>
+                <form id="joinForm">
+                    <div class="form-group" style="margin-bottom:18px;">
+                        <label for="joinNick" style="display:block; font-weight:600; margin-bottom:4px; color:#0E2A47;">Ваш игровой ник *</label>
+                        <input type="text" id="joinNick" placeholder="Введите ник" required style="width:100%; padding:12px 16px; border-radius:12px; border:1px solid #D9DEE5; font-size:15px;" />
+                    </div>
+                    <div class="form-group" style="margin-bottom:18px;">
+                        <label for="joinMsg" style="display:block; font-weight:600; margin-bottom:4px; color:#0E2A47;">Краткое сообщение</label>
+                        <textarea id="joinMsg" placeholder="Почему вы хотите вступить?" style="width:100%; padding:12px 16px; border-radius:12px; border:1px solid #D9DEE5; font-size:15px; min-height:100px; resize:vertical;"></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit" style="background:#D72638; color:#FFFFFF; border:none; padding:14px 36px; border-radius:60px; font-weight:700; font-size:16px; cursor:pointer; transition:0.2s;">Отправить заявку</button>
+                </form>
+                <p style="margin-top:16px; font-size:14px; color:#4A5F7A;">* В игровом режиме заявка обрабатывается вручную.</p>
+            </div>
+        </div>
+
+        <!-- ЗАЯВКИ -->
+        <div id="tab-applications" class="tab-pane">
+            <div class="page-content" style="background:#FFFFFF; border-radius:24px; padding:40px 48px; max-width:820px; margin:0 auto;">
+                <h2 style="font-size:32px; font-weight:800; color:#0E2A47; margin-bottom:16px; border-left:6px solid #D72638; padding-left:18px;">Заявки на вступление</h2>
+                <div id="applicationsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛ ВХОДА -->
+    <div id="loginModal" class="login-modal">
+        <div class="modal-content">
+            <h2>Вход в админ-панель</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="text" id="loginEmail" placeholder="admin" value="admin" />
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Пароль</label>
+                    <input type="password" id="loginPassword" placeholder="Пароль" />
+                </div>
+                <div class="login-actions">
+                    <button type="submit" class="btn btn-primary" style="flex:1;">Войти</button>
+                    <button type="button" class="btn btn-secondary" id="loginCancelBtn">Отмена</button>
+                </div>
+            </form>
+            <p style="margin-top:12px; font-size:13px; color:#4A5F7A; text-align:center;">Пароль: admin123</p>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ========== УПРАВЛЕНИЕ ДАННЫМИ В localStorage ==========
+            const STORAGE_KEY = 'vcpp_party_data';
+            let data = loadData();
+
+            function loadData() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        // убедимся, что все поля есть
+                        if (!parsed.members) parsed.members = [];
+                        if (!parsed.applications) parsed.applications = [];
+                        return parsed;
+                    }
+                } catch (e) {
+                    console.warn('Ошибка загрузки данных, создаём новые.');
+                }
+                return getDefaultData();
+            }
+
+            function saveData() {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            }
+
+            function getDefaultData() {
+                const initialMembers = [
+                    // РУКОВОДСТВО
+                    { id: 'm1', name: 'Поднебесный Илья Александрович', position: 'Председатель партии', category: 'Руководство', subtext: '', photoURL: '' },
+                    { id: 'm2', name: 'Римская Мария Александровна', position: 'Первый заместитель Председателя, Кандидат в Губернаторах', category: 'Руководство', subtext: 'Действующий Губернатор Рублевского федерального округа', photoURL: '' },
+                    { id: 'm3', name: 'Пушмын Леонид Ильич', position: 'Руководитель Высшего Совета', category: 'Руководство', subtext: 'Председатель Совета Федерации', photoURL: '' },
+                    { id: 'm4', name: 'Римский Дмитрий Андреевич', position: 'Заместитель Председателя', category: 'Руководство', subtext: 'Председатель центральной контрольно-ревизионной комиссии', photoURL: '' },
+                    { id: 'm5', name: 'Тиводар Евгений Александрович', position: 'Руководитель Центрального аппарата', category: 'Руководство', subtext: '', photoURL: '' },
+                    { id: 'm6', name: 'Райтман Тимур Александрович', position: 'Председатель Законодательного Собрания', category: 'Руководство', subtext: 'Председатель Законодательного Собрания Рублевского федерального округа VIII созыва', photoURL: '' },
+                    // ДЕПУТАТЫ
+                    { id: 'm7', name: 'Блейз Игорь', position: 'Депутат', category: 'Депутаты', subtext: '', photoURL: '' },
+                    { id: 'm8', name: 'Барогоз Боско', position: 'Депутат', category: 'Депутаты', subtext: '', photoURL: '' },
+                    { id: 'm9', name: 'Сатанович Виктор', position: 'Депутат', category: 'Депутаты', subtext: '', photoURL: '' },
+                    { id: 'm10', name: 'Тажкенов Диас', position: 'Депутат', category: 'Депутаты', subtext: '', photoURL: '' },
+                    { id: 'm11', name: 'Хартвелл Алекс', position: 'Депутат', category: 'Депутаты', subtext: '', photoURL: '' },
+                    { id: 'm12', name: 'Чернов Дмитрий', position: 'Депутат', category: 'Депутаты', subtext: '', photoURL: '' },
+                    { id: 'm13', name: 'Чернова Алиса', position: 'Депутат', category: 'Депутаты', subtext: '', photoURL: '' },
+                    // ЧЛЕНЫ ПАРТИИ
+                    { id: 'm14', name: 'Абрамова Соня', position: 'Член партии', category: 'Члены партии', subtext: '', photoURL: '' },
+                    { id: 'm15', name: 'Бевер Роман Андреевич', position: 'Член партии', category: 'Члены партии', subtext: '', photoURL: '' },
+                    { id: 'm16', name: 'Ветрова Лика Андреевна', position: 'Член партии', category: 'Члены партии', subtext: '', photoURL: '' },
+                    { id: 'm17', name: 'Громов Матвей', position: 'Член партии', category: 'Члены партии', subtext: '', photoURL: '' },
+                    { id: 'm18', name: 'Балдежин Марк Эрнестович', position: 'Член партии', category: 'Члены партии', subtext: '', photoURL: '' },
+                    { id: 'm19', name: 'Валеев Данила', position: 'Член партии', category: 'Члены партии', subtext: '', photoURL: '' },
+                    { id: 'm20', name: 'Вуртасов Михаил', position: 'Член партии', category: 'Члены партии', subtext: '', photoURL: '' },
+                    { id: 'm21', name: 'Ежов Давид', position: 'Член партии', category: 'Члены партии', subtext: '', photoURL: '' },
+                    // ОБЩИЙ СОСТАВ
+                    { id: 'm22', name: 'Баринов Святогор Филиппович', position: 'Член партии', category: 'Общий состав', subtext: 'До', photoURL: '' },
+                    { id: 'm23', name: 'Баринов Филипп Родионович', position: 'Член партии', category: 'Общий состав', subtext: 'До', photoURL: '' },
+                ];
+                return {
+                    members: initialMembers,
+                    applications: []
+                };
+            }
+
+            // ========== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ДЛЯ РАБОТЫ С ЧЛЕНАМИ ==========
+            function generateId() {
+                return 'id_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+            }
+
+            function getMembers() {
+                return data.members;
+            }
+
+            function saveMember(member) {
+                if (!member.id) member.id = generateId();
+                const existing = data.members.find(m => m.id === member.id);
+                if (existing) {
+                    Object.assign(existing, member);
+                } else {
+                    data.members.push(member);
+                }
+                saveData();
+                renderMembers();
+            }
+
+            function deleteMember(id) {
+                data.members = data.members.filter(m => m.id !== id);
+                saveData();
+                renderMembers();
+            }
+
+            function getApplications() {
+                return data.applications;
+            }
+
+            function saveApplication(app) {
+                if (!app.id) app.id = generateId();
+                data.applications.push(app);
+                saveData();
+                renderApplications();
+            }
+
+            function updateApplicationStatus(id, status) {
+                const app = data.applications.find(a => a.id === id);
+                if (app) {
+                    app.status = status;
+                    saveData();
+                    renderApplications();
+                }
+            }
+
+            // ========== ОТОБРАЖЕНИЕ СПИСКА ЧЛЕНОВ ==========
+            const membersList = document.getElementById('membersList');
+            function renderMembers() {
+                if (!membersList) return;
+                const members = getMembers();
+                const categories = {
+                    'Руководство': [],
+                    'Депутаты': [],
+                    'Члены партии': [],
+                    'Общий состав': []
+                };
+                members.forEach(m => {
+                    const cat = m.category || 'Члены партии';
+                    if (categories[cat]) categories[cat].push(m);
+                    else categories[cat] = [m];
+                });
+                let html = '';
+                for (const [cat, items] of Object.entries(categories)) {
+                    if (items.length === 0) continue;
+                    html += `<div class="member-category"><h3>${cat}</h3><div class="member-grid">`;
+                    items.forEach(m => {
+                        const photoUrl = m.photoURL || '';
+                        const initials = m.name ? m.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2) : '?';
+                        html += `
+                            <div class="member-card" data-id="${m.id}">
+                                ${photoUrl ? `<img class="avatar" src="${photoUrl}" alt="${m.name}" />` :
+                                             `<div class="avatar" style="display:flex;align-items:center;justify-content:center;background:#D72638;color:#fff;font-weight:700;font-size:28px;">${initials}</div>`}
+                                <div class="name">${m.name}</div>
+                                <div class="position">${m.position || ''}</div>
+                                ${m.subtext ? `<div class="subtext">${m.subtext}</div>` : ''}
+                                ${isAdmin ? `
+                                    <div class="admin-actions">
+                                        <button class="edit-btn" data-id="${m.id}" title="Редактировать">✏️</button>
+                                        <button class="delete-btn" data-id="${m.id}" title="Удалить">🗑️</button>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `;
+                    });
+                    html += `</div></div>`;
+                }
+                membersList.innerHTML = html;
+
+                // Обработчики для админ-кнопок
+                if (isAdmin) {
+                    document.querySelectorAll('.edit-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const id = btn.dataset.id;
+                            const member = getMembers().find(m => m.id === id);
+                            if (member) fillFormForEdit(member);
+                        });
+                    });
+                    document.querySelectorAll('.delete-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const id = btn.dataset.id;
+                            if (confirm('Удалить этого члена партии?')) {
+                                deleteMember(id);
+                            }
+                        });
+                    });
+                }
+            }
+
+            // ========== ОТОБРАЖЕНИЕ ЗАЯВОК ==========
+            const applicationsList = document.getElementById('applicationsList');
+            function renderApplications() {
+                if (!applicationsList) return;
+                const apps = getApplications();
+                if (apps.length === 0) {
+                    applicationsList.innerHTML = '<p style="color:#4A5F7A;">Заявок пока нет.</p>';
+                    return;
+                }
+                let html = '';
+                apps.forEach(app => {
+                    const statusClass = app.status === 'pending' ? 'status-pending' :
+                                       app.status === 'approved' ? 'status-approved' : 'status-rejected';
+                    const statusText = app.status === 'pending' ? 'В ожидании' :
+                                       app.status === 'approved' ? 'Одобрено' : 'Отклонено';
+                    html += `
+                        <div class="application-item">
+                            <div class="info">
+                                <div class="nick">${app.nickname || 'Неизвестно'}</div>
+                                <div class="msg">${app.message || 'Без сообщения'}</div>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                                <span class="status-badge ${statusClass}">${statusText}</span>
+                                ${app.status === 'pending' && isAdmin ? `
+                                    <div class="app-actions">
+                                        <button class="approve-btn" data-id="${app.id}">Одобрить</button>
+                                        <button class="reject-btn" data-id="${app.id}">Отклонить</button>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+                applicationsList.innerHTML = html;
+                if (isAdmin) {
+                    document.querySelectorAll('.approve-btn').forEach(btn => {
+                        btn.addEventListener('click', () => updateApplicationStatus(btn.dataset.id, 'approved'));
+                    });
+                    document.querySelectorAll('.reject-btn').forEach(btn => {
+                        btn.addEventListener('click', () => updateApplicationStatus(btn.dataset.id, 'rejected'));
+                    });
+                }
+            }
+
+            // ========== АДМИН-ПАНЕЛЬ ==========
+            const adminPanel = document.getElementById('adminPanel');
+            const editDocId = document.getElementById('editDocId');
+            const memberForm = document.getElementById('memberForm');
+            const formSubmitBtn = document.getElementById('formSubmitBtn');
+            const formCancelBtn = document.getElementById('formCancelBtn');
+            const memberPhotoInput = document.getElementById('memberPhoto');
+            const currentPhotoPreview = document.getElementById('currentPhotoPreview');
+            const currentPhotoImg = document.getElementById('currentPhotoImg');
+
+            function fillFormForEdit(member) {
+                document.getElementById('memberName').value = member.name || '';
+                document.getElementById('memberPosition').value = member.position || '';
+                document.getElementById('memberCategory').value = member.category || 'Члены партии';
+                document.getElementById('memberSubtext').value = member.subtext || '';
+                editDocId.value = member.id;
+                formSubmitBtn.textContent = 'Обновить';
+                formCancelBtn.style.display = 'inline-block';
+                if (member.photoURL) {
+                    currentPhotoImg.src = member.photoURL;
+                    currentPhotoPreview.style.display = 'block';
+                } else {
+                    currentPhotoPreview.style.display = 'none';
+                }
+                document.querySelector('.admin-panel').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            function resetForm() {
+                memberForm.reset();
+                editDocId.value = '';
+                formSubmitBtn.textContent = 'Добавить члена';
+                formCancelBtn.style.display = 'none';
+                currentPhotoPreview.style.display = 'none';
+                memberPhotoInput.value = '';
+            }
+
+            // Обработка формы
+            memberForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = document.getElementById('memberName').value.trim();
+                const position = document.getElementById('memberPosition').value.trim();
+                const category = document.getElementById('memberCategory').value;
+                const subtext = document.getElementById('memberSubtext').value.trim();
+                const id = editDocId.value;
+                const file = memberPhotoInput.files[0];
+
+                if (!name || !position || !category) {
+                    alert('Заполните все обязательные поля (Имя, Должность, Категория)');
+                    return;
+                }
+
+                let photoURL = '';
+                if (file) {
+                    photoURL = await fileToBase64(file);
+                } else if (id) {
+                    // сохраняем существующее фото
+                    const existing = getMembers().find(m => m.id === id);
+                    if (existing) photoURL = existing.photoURL || '';
+                }
+
+                const member = { name, position, category, subtext, photoURL };
+                if (id) member.id = id;
+
+                saveMember(member);
+                alert(id ? 'Член обновлён!' : 'Член добавлен!');
+                resetForm();
+            });
+
+            formCancelBtn.addEventListener('click', resetForm);
+
+            // Конвертация фото в base64
+            function fileToBase64(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            // ========== АУТЕНТИФИКАЦИЯ ==========
+            let isAdmin = false;
+            let currentUser = null;
+            const authSection = document.getElementById('authSection');
+            const loginModal = document.getElementById('loginModal');
+            const loginForm = document.getElementById('loginForm');
+            const loginCancelBtn = document.getElementById('loginCancelBtn');
+            const loginIcon = document.getElementById('loginIcon');
+            const applicationsTab = document.getElementById('applicationsTab');
+
+            function renderAuthSection() {
+                if (currentUser) {
+                    authSection.innerHTML = `
+                        <span class="user-email">${currentUser}</span>
+                        <button class="auth-btn" id="logoutBtn">Выйти</button>
+                        ${isAdmin ? '<span style="color:#D72638; font-weight:700; margin-left:4px;">👑 Админ</span>' : ''}
+                    `;
+                    document.getElementById('logoutBtn').addEventListener('click', logout);
+                    if (isAdmin) {
+                        adminPanel.style.display = 'block';
+                        applicationsTab.style.display = 'inline-block';
+                        renderApplications();
+                    } else {
+                        adminPanel.style.display = 'none';
+                        applicationsTab.style.display = 'none';
+                    }
+                } else {
+                    authSection.innerHTML = `
+                        <button class="auth-btn" id="showLoginBtn">Войти</button>
+                    `;
+                    document.getElementById('showLoginBtn').addEventListener('click', () => {
+                        loginModal.classList.add('active');
+                    });
+                    adminPanel.style.display = 'none';
+                    applicationsTab.style.display = 'none';
+                }
+            }
+
+            function login(email, password) {
+                if (email === 'admin' && password === 'admin123') {
+                    isAdmin = true;
+                    currentUser = 'admin';
+                    renderAuthSection();
+                    renderMembers(); // перерисовать с админ-кнопками
+                    renderApplications();
+                    return true;
+                }
+                return false;
+            }
+
+            function logout() {
+                isAdmin = false;
+                currentUser = null;
+                renderAuthSection();
+                renderMembers();
+                renderApplications();
+            }
+
+            // Обработчики модалки
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value.trim();
+                const password = document.getElementById('loginPassword').value.trim();
+                if (login(email, password)) {
+                    loginModal.classList.remove('active');
+                    loginForm.reset();
+                } else {
+                    alert('Неверный логин или пароль.');
+                }
+            });
+
+            loginCancelBtn.addEventListener('click', () => {
+                loginModal.classList.remove('active');
+            });
+
+            loginIcon.addEventListener('click', () => {
+                if (currentUser) {
+                    alert(`Вы уже вошли как ${currentUser}`);
+                } else {
+                    loginModal.classList.add('active');
+                }
+            });
+
+            // ========== НАВИГАЦИЯ ==========
+            document.querySelectorAll('#mainNav a[data-tab]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const tabId = this.dataset.tab;
+                    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                    document.getElementById(tabId).classList.add('active');
+                    document.querySelectorAll('#mainNav a[data-tab]').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            document.getElementById('joinBtn').addEventListener('click', () => {
+                document.querySelector('#mainNav a[data-tab="tab-join"]').click();
+            });
+            document.getElementById('programBtn').addEventListener('click', () => {
+                document.querySelector('#mainNav a[data-tab="tab-about"]').click();
+            });
+            document.getElementById('searchIcon').addEventListener('click', () => {
+                alert('🔍 Поиск по сайту (в игровом режиме)');
+            });
+            document.querySelector('.party-name').addEventListener('click', () => {
+                document.querySelector('#mainNav a[data-tab="tab-home"]').click();
+            });
+
+            // ========== ОТПРАВКА ЗАЯВКИ ==========
+            document.getElementById('joinForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const nick = document.getElementById('joinNick').value.trim();
+                const msg = document.getElementById('joinMsg').value.trim();
+                if (!nick) {
+                    alert('Введите игровой ник.');
+                    return;
+                }
+                const app = {
+                    nickname: nick,
+                    message: msg || 'не указано',
+                    status: 'pending'
+                };
+                saveApplication(app);
+                alert('Заявка отправлена! Ожидайте ответа в игре.');
+                this.reset();
+            });
+
+            // ========== ЗАПУСК ==========
+            renderAuthSection();
+            renderMembers();
+            renderApplications();
+            console.log('✅ ВЦПП «Новая Россия» (локальная версия) загружена!');
+            console.log('👑 Администратор: admin / admin123');
+            console.log('💾 Данные хранятся в localStorage браузера.');
+        })();
+    </script>
+</body>
+</html>
